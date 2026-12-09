@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers 정적 사이트 배포 설정 (빌드 명령 없음)
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "today-one-page",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    // public 폴더만 올림 (프로젝트 폴더 전체가 아님)
+    "directory": "./public"
+  }
+}
