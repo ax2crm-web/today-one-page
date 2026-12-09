@@ -1,7 +1,25 @@
 {
   "permissions": {
     "allow": [
-      "Read(**)"
+      "Read(**)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "PowerShell(git status)",
+      "PowerShell(git status *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "PowerShell(git log)",
+      "PowerShell(git log *)",
+      "Bash(ls)",
+      "Bash(ls *)",
+      "PowerShell(ls)",
+      "PowerShell(ls *)",
+      "Bash(dir)",
+      "Bash(dir *)",
+      "PowerShell(dir)",
+      "PowerShell(dir *)",
+      "PowerShell(Get-ChildItem)",
+      "PowerShell(Get-ChildItem *)"
     ],
     "ask": [
       "Write(**)",
@@ -11,7 +29,11 @@
       "Bash(wrangler deploy *)",
       "Bash(npx wrangler deploy *)",
       "PowerShell(wrangler deploy *)",
-      "PowerShell(npx wrangler deploy *)"
+      "PowerShell(npx wrangler deploy *)",
+      "Bash(npm install*)",
+      "PowerShell(npm install*)",
+      "Bash(pip install*)",
+      "PowerShell(pip install*)"
     ],
     "deny": [
       "Read(./.env)",
