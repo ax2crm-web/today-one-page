@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>오늘의 한 장</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <h1>오늘의 한 장</h1>
+      <div id="user-bar" class="user-bar" hidden>
+        <span id="user-email"></span>
+        <button id="logout-btn" class="btn ghost" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <!-- 로그인 / 가입 -->
+    <section id="auth-view" class="card" hidden>
+      <h2>로그인</h2>
+      <form id="auth-form">
+        <label>이메일
+          <input id="email" type="email" autocomplete="email" required />
+        </label>
+        <label>비밀번호
+          <input id="password" type="password" autocomplete="current-password" minlength="6" required />
+        </label>
+        <div class="row">
+          <button class="btn" type="submit" data-action="login">로그인</button>
+          <button class="btn ghost" type="submit" data-action="signup">가입하기</button>
+        </div>
+      </form>
+      <p id="auth-msg" class="msg" role="status"></p>
+    </section>
+
+    <!-- 일기 -->
+    <section id="diary-view" hidden>
+      <div class="card">
+        <h2>내 정보</h2>
+        <p class="ilju-line">내 일주: <strong id="ilju-value">아직 없음</strong></p>
+        <form id="profile-form" class="row profile-form">
+          <input id="birthdate" type="text" inputmode="numeric" placeholder="생년월일 YYYY-MM-DD" pattern="\d{4}-\d{2}-\d{2}" required />
+          <button id="profile-save-btn" class="btn" type="submit">저장</button>
+        </form>
+        <p id="profile-msg" class="msg" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2 id="fortune-label">오늘의 운세</h2>
+        <div class="day-fortune">
+          <p class="ilju-line">오늘 일진: <strong id="day-iljin">-</strong></p>
+          <p id="day-relation" class="day-relation"></p>
+        </div>
+        <div id="fortune-today" class="fortune-today"></div>
+        <details class="fortune-past">
+          <summary>지난 운세 보기</summary>
+          <ul id="fortune-list" class="past-list"></ul>
+        </details>
+        <p id="fortune-msg" class="msg" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2 id="today-label">오늘의 일기</h2>
+        <form id="diary-form">
+          <textarea id="diary-content" rows="8" placeholder="오늘 하루는 어땠나요?" required></textarea>
+          <div class="row">
+            <button id="save-btn" class="btn" type="submit">저장</button>
+            <span id="diary-msg" class="msg" role="status"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>지난 일기</h2>
+        <ul id="past-list" class="past-list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>할 일</h2>
+        <form id="todo-form" class="row todo-form">
+          <input id="todo-title" type="text" placeholder="할 일을 입력하세요" required />
+          <button id="todo-add-btn" class="btn" type="submit">추가</button>
+        </form>
+        <p id="todo-msg" class="msg" role="status"></p>
+        <ul id="todo-list" class="todo-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
